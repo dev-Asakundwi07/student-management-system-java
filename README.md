@@ -2,7 +2,7 @@
 
 A simple, menu-driven console application built in Java for managing student records. This project demonstrates core Object-Oriented Programming (OOP) principles—such as encapsulation, classes, and objects—alongside dynamic data handling using `ArrayList` and `Scanner`.
 
-## 📋 Features
+## Features
 
 * **Add Student:** Register a new student with their student number, first name, surname, course, and year of study.
 * **Display All Students:** View a formatted list of all registered students along with the total student count.
@@ -10,12 +10,12 @@ A simple, menu-driven console application built in Java for managing student rec
 * **Delete Student:** Remove a student record from the system by their student number.
 * **Input Validation (Model Level):** Built-in validation rules within the `Student` class setters (e.g., 9-character student number check, no numeric digits in names/surnames, and year of study bounds between 1 and 5).
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 * **Language:** Java (JDK 8 or higher)
 * **Core Libraries:** `java.util.ArrayList`, `java.util.Scanner`
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 student-management-system-java/
@@ -25,7 +25,7 @@ student-management-system-java/
 └── README.md                     # Project documentation
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -37,7 +37,7 @@ javac -version
 
 ### Installation & Running the Application
 
-1. **Clone the repository:**
+1. *Clone the repository:**
    ```bash
    git clone https://github.com/your-username/student-management-system-java.git
    ```
@@ -57,7 +57,7 @@ javac -version
    java StudentManagementSystem
    ```
 
-## 💻 Usage Example
+## Usage Example
 
 Once you run the program, you will be greeted with an interactive console menu:
 
@@ -76,13 +76,16 @@ Choose an option:
 
 Simply enter a number from `1` to `5` and follow the on-screen prompts.
 
-## 🔮 Future Improvements
+## Future Improvements
 
 * Enforce setter validations directly inside the `Student` constructor and during console input.
 * Add an **Update Student** feature to edit existing records.
 * Implement file persistence (CSV/JSON) or database integration so student data is saved between sessions.
 * Add exception handling (`try-catch`) for non-integer menu inputs (`InputMismatchException`).
 
-## 📄 License
+##  License
 
 This project is open-source and available for educational and personal use.
+
+## AUTHOR
+Mpete Asakundwwi. Computer Science student at TUT
