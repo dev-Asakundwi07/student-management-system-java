@@ -41,39 +41,49 @@ public class Student{
         }
     }
 
-    public void setName(String name){
+    public boolean setName(String name){
         if(name == null || name.trim().isEmpty()){
             System.out.println("Try again! The name cannot be empty");
-        }else if(name.matches(".*\\d.*")){
-            System.out.println("Try again! The name cannot contain numbers");
+            return false;
+        }else if(!name.matches("[a-zA-Z '-]+")){
+            System.out.println("Try again! The name can only contain letters, spaces, and apostrophes");
+            return false;
         }else{
             this.name = name;
+            return true;
         }
     }
 
-    public void setSurname(String surname){
+    public boolean setSurname(String surname){
         if(surname == null || surname.trim().isEmpty()){
             System.out.println("Try again! The surname cannot be empty");
-        }else if(surname.matches(".*\\d.*")){
-            System.out.println("Try again! The surname cannot contain numbers");
+            return false;
+        }else if(!surname.matches("[a-zA-Z '-]+")){
+            System.out.println("Try again! The surname can only contain letters, spaces, and apostrophes");
+            return false;
         }else{
             this.surname = surname;
+            return true;
         }
     }
 
-    public void setCourse(String course){
+    public boolean setCourse(String course){
         if(course == null || course.trim().isEmpty()){
             System.out.println("Try again! The course cannot be empty");
+            return false;
         }else{
             this.course = course;
+            return true;
         }
     }
 
-    public void setYearOfStudy(int yearOfStudy){
+    public boolean setYearOfStudy(int yearOfStudy){
         if(yearOfStudy < 1 || yearOfStudy > 5){
             System.out.println("Try again! The year of study must be between 1 and 5");
+            return false;
         }else{
             this.yearOfStudy = yearOfStudy;
+            return true;
         }
     }
 

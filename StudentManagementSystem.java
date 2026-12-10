@@ -1,154 +1,138 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class StudentManagementSystem{
+public class StudentManagementSystem {
 
     private ArrayList<Student> students = new ArrayList<>();
     private Scanner scanner = new Scanner(System.in);
 
     // Method to add a student
-    public void addStudent(){
+    public void addStudent() {
 
         System.out.println("===== ADD STUDENT =====");
 
-        /*System.out.print("Enter student number: ");
-        String studentNumber = scanner.nextLine();*/
-
         String studentNumber;
 
-        while(true){
+        while (true) {
             System.out.print("Enter student number: ");
             studentNumber = scanner.nextLine().trim();
 
-            //Check for empty student number
-            if(studentNumber.isEmpty()){
+            // Check for empty student number
+            if (studentNumber.isEmpty()) {
                 System.out.println("Student number cannot be empty! Please try again.");
                 continue;
             }
 
-            //Check whether student number contains exactly 9 digits
-            if(!studentNumber.matches("\\d{9}")){
+            // Check whether student number contains exactly 9 digits
+            if (!studentNumber.matches("\\d{9}")) {
                 System.out.println("Invalid student number! It must contain exactly 9 digits.");
                 continue;
             }
 
-            //Check for duplicate student numbers
+            // Check for duplicate student numbers
             boolean isDuplicate = false;
 
-            for(Student students : students){
-                if(students.getStudentNumber().equals(studentNumber)){
+            for (Student student : students) {
+                if (student.getStudentNumber().equals(studentNumber)) {
                     isDuplicate = true;
                     break;
                 }
             }
 
-            if(isDuplicate){
-                System.out.println("This student number already exits! Please enter another one.");
+            if (isDuplicate) {
+                System.out.println("This student number already exists! Please enter another one.");
                 continue;
             }
 
-            //Student number is valid and unique, break the loop
+            // Student number is valid and unique, break the loop
             break;
 
         }
-
-        /*System.out.print("Enter student name: ");
-        String name = scanner.nextLine();*/
 
         String name;
 
-        while(true){
+        while (true) {
 
-        System.out.print("Enter student name: ");
-        name = scanner.nextLine().trim();
+            System.out.print("Enter student name: ");
+            name = scanner.nextLine().trim();
 
-        //Check for empty name
-        if(name.isEmpty()){
-            System.out.println("Name cannot be empty! Please try again.");
-            continue;
-        }
+            // Check for empty name
+            if (name.isEmpty()) {
+                System.out.println("Name cannot be empty! Please try again.");
+                continue;
+            }
 
-        //Check whether the name contains only letters and spaces
-        //
-        if(name.matches("\\p{L}+(?:['-]\\p{L}+)*(?: \\p{L}+(?:['-]\\p{L}+)*)*")){
-            break;
-        }else{
-            System.out.println("Invalid name! Please try again.");
+            // Check whether the name contains only letters and spaces
+            if (name.matches("\\p{L}+(?:['-]\\p{L}+)*(?: \\p{L}+(?:['-]\\p{L}+)*)*")) {
+                break;
+            } else {
+                System.out.println("Invalid name! Please try again.");
             }
         }
 
-        /*System.out.print("Enter student surname: ");
-        String surname = scanner.nextLine();*/
-
         String surname;
 
-        while(true){
+        while (true) {
             System.out.print("Enter student surname: ");
             surname = scanner.nextLine().trim();
 
-            //Check for empty surname
-            if(surname.isEmpty()){
+            // Check for empty surname
+            if (surname.isEmpty()) {
                 System.out.println("Surname cannot be empty! Please try again.");
                 continue;
             }
 
-            //Check whether the surname contains only letters, spaces, apostrophes, and hyphens
-            //Letters, with single hyphens/apostrophes between letters, and single spaces between words.
-            if(surname.matches("\\p{L}+(?:['-]\\p{L}+)*(?: \\p{L}+(?:['-]\\p{L}+)*)*")){
+            // Check whether the surname contains only letters, spaces, apostrophes, and
+            // hyphens
+            // Letters, with single hyphens/apostrophes between letters, and single spaces
+            // between words.
+            if (surname.matches("\\p{L}+(?:['-]\\p{L}+)*(?: \\p{L}+(?:['-]\\p{L}+)*)*")) {
                 break;
-            }else{
+            } else {
                 System.out.println("Invalid surname! Please enter a valid surname.");
             }
         }
 
-        /*System.out.print("Enter student course: ");
-        String course = scanner.nextLine();*/
+        String course;
 
-         String course;
-
-         while(true){
+        while (true) {
             System.out.print("Enter student course: ");
             course = scanner.nextLine().trim();
 
-            //Check for empty course
-            if(course.isEmpty()){
+            // Check for empty course
+            if (course.isEmpty()) {
                 System.out.println("Course cannot be empty! Please try again.");
                 continue;
             }
 
-            //course is valid, break the loop
+            // course is valid, break the loop
             break;
-         }
-
-        /*System.out.print("Enter year of study: ");
-        int yearOfStudy = scanner.nextInt();*/
+        }
 
         int yearOfStudy;
 
-        while(true){
+        while (true) {
             System.out.print("Enter year of study: ");
             String input = scanner.nextLine().trim();
 
-            if(input.isEmpty()){
+            if (input.isEmpty()) {
                 System.out.println("Year cannot be empty! Try again.");
                 continue;
             }
 
-        try{
-            yearOfStudy = Integer.parseInt(input);
+            try {
+                yearOfStudy = Integer.parseInt(input);
 
-            if(yearOfStudy >= 1 && yearOfStudy <= 5){//Chose year 5 because they are students who end up repeating a module or modules
-                break;
-            }else{
-                System.out.println("Year must be between 1 and 5. Try again.");
+                if (yearOfStudy >= 1 && yearOfStudy <= 5) {
+                    break;
+                } else {
+                    System.out.println("Year must be between 1 and 5. Try again.");
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Please enter a number.");
             }
-
-        }catch(NumberFormatException e){
-            System.out.println("Invalid input! Please enter a number.");
         }
-    }
-        
-        /*scanner.nextLine();*/
 
         Student student = new Student(studentNumber, name, surname, course, yearOfStudy);
 
@@ -159,9 +143,9 @@ public class StudentManagementSystem{
     }
 
     // Method to display all students
-    public void displayStudents(){
+    public void displayStudents() {
 
-        if (students.isEmpty()){
+        if (students.isEmpty()) {
             System.out.println("No students found.");
             return;
         }
@@ -178,26 +162,35 @@ public class StudentManagementSystem{
     // Method to search for a student
     public void searchStudent() {
 
-        System.out.print("\nEnter student number to search: ");
-        String studentNumber = scanner.nextLine();
+        System.out.print("Enter student number to search: ");
+        String studentNumber = scanner.nextLine().trim();
 
-        for (Student student : students) {
+        Student student = findStudent(studentNumber);
 
-            if (student.getStudentNumber().equals(studentNumber)) {
-                System.out.println("\nStudent found!");
-                student.displayStudentDetails();
-                return;
+        if(student != null){
+            System.out.println("Student Found!");
+            student.displayStudentDetails();
+        }else{
+            System.out.println("Student not found.");
+        }
+    }
+
+    //Find Student (New Method)
+    private Student findStudent(String studentNumber){
+        for(Student student : students){
+            if(student.getStudentNumber().equals(studentNumber)){
+                return student;
             }
         }
 
-        System.out.println("Student not found.");
+        return null;
     }
 
     // Method to delete a student
     public void deleteStudent() {
 
         System.out.print("\nEnter student number to delete: ");
-        String studentNumber = scanner.nextLine();
+        String studentNumber = scanner.nextLine().trim();
 
         for (Student student : students) {
 
@@ -211,57 +204,134 @@ public class StudentManagementSystem{
         System.out.println("Student not found.");
     }
 
+    // Method to update a student   
+    public void updateStudent(){
+           System.out.println("===== UPDATE STUDENT =====");
+
+           System.out.print("Enter student number: ");
+           String studentNumber = scanner.nextLine().trim();
+           
+           Student student = findStudent(studentNumber);
+
+            if(student != null){
+                System.out.println("Student Found!");
+                student.displayStudentDetails();
+   
+                String choice = "";
+
+                while(!choice.equals("5")){
+
+                    //Update sub-menu
+                    System.out.println("===== UPDATE STUDENT DETAILS =====");
+                    System.out.println("1. Update Name");
+                    System.out.println("2. Update Surname");
+                    System.out.println("3. Update Course");
+                    System.out.println("4. Update Year of Study");
+                    System.out.println("5. Cancel");
+
+                    System.out.print("Choose an option: ");
+                    choice = scanner.nextLine().trim();
+
+                    //System.out.println("You selected: " + choice);
+
+                    switch(choice){
+                        case "1":
+                            System.out.print("Enter new name: ");
+                            String newName = scanner.nextLine().trim();
+                            
+                            if(student.setName(newName)){
+                                    System.out.println("Name updated successfully!");
+                                    student.displayStudentDetails();
+                            }
+                        break;
+
+                        case "2":
+                            System.out.print("Enter new surname: ");
+                            String newSurname = scanner.nextLine().trim();
+
+                            if(student.setSurname(newSurname)){
+                                System.out.println("Surname updated successfully!");
+                                student.displayStudentDetails();
+                            }
+                        break;
+                        
+                        case "3":
+                            System.out.print("Enter new course: ");
+                            String newCourse = scanner.nextLine().trim();
+
+                            if(student.setCourse(newCourse)){
+                                System.out.println("Course updated successfully!");
+                                student.displayStudentDetails();
+                            }
+                        break;
+                        
+                        case "4":
+                            System.out.print("Enter new year of study: ");
+                            String yearInput = scanner.nextLine().trim();
+
+                            try{
+                                int newYear = Integer.parseInt(yearInput);
+                                if(student.setYearOfStudy(newYear)){
+                                    System.out.println("Year of study updated successfully!");
+                                    student.displayStudentDetails();
+                                }    
+                            } catch(NumberFormatException e){
+                                System.out.println("Invalid input! Please enter a number.");
+                            }
+                        break;    
+
+                        case "5":
+                            System.out.println("Update cancelled.");
+                        break;
+                        
+                        default:
+                            System.out.println("Invalid option! Please choose between 1 and 5.");
+                    }
+                }                       
+            }else{
+                System.out.println("Student not found.");
+            }
+    }
+
     // Method to display the menu
     public void displayMenu() {
 
-        System.out.println("\n================================");
+        System.out.println("================================");
         System.out.println("     STUDENT MANAGEMENT SYSTEM");
         System.out.println("================================");
         System.out.println("1. Add Student");
         System.out.println("2. Display All Students");
         System.out.println("3. Search Student");
         System.out.println("4. Delete Student");
-        System.out.println("5. Exit");
+        System.out.println("5. Update Student");
+        System.out.println("6. Exit");
         System.out.println("================================");
         System.out.print("Choose an option: ");
     }
 
     // Method to run the application
-    public void run(){
+    public void run() {
 
-        while(true){
+        while (true) {
 
             displayMenu();
 
-            /*int choice = scanner.nextInt();
-            scanner.nextLine();
-
-            int choice;
-            if(scanner.hasNextInt()){
-                choice = scanner.nextInt();
-                scanner.nextLine();
-            }else{
-                System.out.println("Invalid input! Please enter a number.");
-                scanner.nextLine(); //Remove the invalid input
-                continue;  //Return to the beginning of the loop
-            }*/
-
             String input = scanner.nextLine().trim();
-            
-            if(input.isEmpty()){
+
+            if (input.isEmpty()) {
                 System.out.println("Input cannot be empty! Please enter a number.");
-                continue;  //Return to the beginning of the loop
+                continue; // Return to the beginning of the loop
             }
 
             int choice;
-            try{
+            try {
                 choice = Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input! Please enter a number.");
                 continue;
             }
 
-            switch(choice){
+            switch (choice) {
 
                 case 1:
                     addStudent();
@@ -280,6 +350,10 @@ public class StudentManagementSystem{
                     break;
 
                 case 5:
+                    updateStudent();
+                    break;
+
+                case 6:
                     System.out.println("\nThank you for using the Student Management System!");
                     scanner.close();
                     return;
