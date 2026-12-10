@@ -1,27 +1,43 @@
 # Student Management System (Java)
 
-A simple, menu-driven console application built in Java for managing student records. This project demonstrates core Object-Oriented Programming (OOP) principles—such as encapsulation, classes, and objects—alongside dynamic data handling using `ArrayList` and `Scanner`.
+A menu-driven console application built in Java for managing student records. It is a learning and portfolio project that uses classes, objects and encapsulation, stores records in an `ArrayList`, and reads user input with `Scanner`. Every prompt validates its input, so bad data is rejected and the program does not crash.
 
 ## Features
 
-* **Add Student:** Register a new student with their student number, first name, surname, course, and year of study.
-* **Display All Students:** View a formatted list of all registered students along with the total student count.
-* **Search Student:** Quickly look up a specific student's details using their unique student number.
-* **Delete Student:** Remove a student record from the system by their student number.
-* **Input Validation (Model Level):** Built-in validation rules within the `Student` class setters (e.g., 9-character student number check, no numeric digits in names/surnames, and year of study bounds between 1 and 5).
+* **Add Student:** Register a student with a student number, name, surname, course and year of study. Each field is validated before the student is saved (see [Validation Rules](#-validation-rules)).
+* **Display All Students:** View a formatted list of every registered student and the total count.
+* **Search Student:** Look up a student by student number.
+* **Update Student:** Find a student by number, then change their name, surname, course or year of study from a sub-menu. The student number cannot be changed.
+* **Delete Student:** Remove a student by student number.
+* **Safe menu input:** Letters, empty input or spaces at any prompt show a message instead of crashing the program.
+
+## Validation Rules
+
+| Field | Rule |
+|---|---|
+| Student number | Exactly 9 digits, and it must not already exist in the system |
+| Name and surname | Cannot be empty. Letters only, with single hyphens or apostrophes between letters (for example `Mary-Anne`, `O'Neil`) and single spaces between words |
+| Course | Cannot be empty |
+| Year of study | A whole number from 1 to 5 |
+| Menu choices | Must be a number that matches a menu option |
+
+Input is trimmed before it is checked, so a value of only spaces counts as empty.
 
 ## Technologies Used
 
 * **Language:** Java (JDK 8 or higher)
-* **Core Libraries:** `java.util.ArrayList`, `java.util.Scanner`
+* **Core libraries:** `java.util.ArrayList`, `java.util.Scanner`
+* **Techniques:** regular expressions (`String.matches`), `try-catch` exception handling, input-validation loops, helper methods
+* **Tools:** Git, GitHub, VS Code
 
 ## Project Structure
 
 ```text
-student-management-system-java/
+StudentManagementSystem/
 │
-├── Student.java                  # Model class representing a Student and their attributes/validation
-├── StudentManagementSystem.java  # Main application class handling CLI menu and CRUD operations
+├── Student.java                  # Model class: student data, getters, setters and display
+├── StudentManagementSystem.java  # Main class: menu, input validation and add/display/search/update/delete
+├── .gitignore                    # Keeps compiled and editor files out of the repository
 └── README.md                     # Project documentation
 ```
 
@@ -29,37 +45,26 @@ student-management-system-java/
 
 ### Prerequisites
 
-Ensure you have the **Java Development Kit (JDK)** installed on your machine. You can verify this by running:
+Install the **Java Development Kit (JDK)** and check it works:
+
 ```bash
 java -version
 javac -version
 ```
 
-### Installation & Running the Application
+### Installation and Running
 
-1. *Clone the repository:**
-   ```bash
-   git clone https://github.com/your-username/student-management-system-java.git
-   ```
-
-2. **Navigate to the project directory:**
-   ```bash
-   cd student-management-system-java
-   ```
-
-3. **Compile the Java files:**
+1. **Compile:**
    ```bash
    javac Student.java StudentManagementSystem.java
    ```
 
-4. **Run the application:**
+2. **Run:**
    ```bash
    java StudentManagementSystem
    ```
 
 ## Usage Example
-
-Once you run the program, you will be greeted with an interactive console menu:
 
 ```text
 ================================
@@ -69,23 +74,52 @@ Once you run the program, you will be greeted with an interactive console menu:
 2. Display All Students
 3. Search Student
 4. Delete Student
-5. Exit
+5. Update Student
+6. Exit
 ================================
-Choose an option: 
+Choose an option: 1
+===== ADD STUDENT =====
+Enter student number: 123
+Invalid student number! It must contain exactly 9 digits.
+Enter student number: 123456789
+Enter student name: Thabo
+Enter student surname: Mabaso-Dlamini
+Enter student course: Diploma in Computer Science
+Enter year of study: 1
+Student added successfully!
+Total students: 1
 ```
 
-Simply enter a number from `1` to `5` and follow the on-screen prompts.
+Enter a number from `1` to `6` and follow the prompts. The student number above is made up for the example.
+
+## Known Limitations
+
+* **Data is not saved.** Students are kept in memory, so they disappear when the program closes.
+* **Update uses simpler name rules than Add.** The `Student` setters accept English letters, spaces, hyphens and apostrophes, while Add also accepts accented letters and checks hyphen and apostrophe placement. The plan is to share one rule between them.
+* **The constructor does not validate.** Validation currently happens in the input loops in `StudentManagementSystem`, not in the `Student` constructor.
 
 ## Future Improvements
 
-* Enforce setter validations directly inside the `Student` constructor and during console input.
-* Add an **Update Student** feature to edit existing records.
-* Implement file persistence (CSV/JSON) or database integration so student data is saved between sessions.
-* Add exception handling (`try-catch`) for non-integer menu inputs (`InputMismatchException`).
+**Next steps (current console app)**
+* Use one shared name and surname rule for Add and Update.
+* Reuse the `findStudent` helper in Delete and in the duplicate check.
+* Move the repeated input loops into reusable helper methods.
+* Enforce validation inside the `Student` class so a `Student` object can never hold invalid data.
+* Save and load students from a file (CSV or JSON) so data survives between sessions.
 
-##  License
+**Longer term**
+* Move storage to a relational database (MySQL) with a `UNIQUE` constraint on student numbers.
+* **Smart student number generation:** let an administrator choose between automatic, custom or manual numbers. Uniqueness will be enforced by the database, and numbering rules will be configurable per institution.
+* Build a Spring Boot backend with REST APIs, plus a web interface.
+* Add lecturer, module and marks management.
+* Add role-based portals for students, lecturers, administrators and super administrators, with account approval for student self-registration.
+* Add unit tests and project documentation (requirements, UML and ER diagrams).
+
+## Author
+
+**Asakundwi Mpete**
+Computer Science Student at Tshwane University of Technology (TUT)
+
+## 📄 License
 
 This project is open-source and available for educational and personal use.
-
-## AUTHOR
-Mpete Asakundwwi. Computer Science student at TUT
