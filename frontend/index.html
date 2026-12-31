@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>SMS | Student Management System</title>
+    
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <header>
+        <button type="button" id="themeToggle" class="theme-toggle">
+            Dark Mode
+        </button>  
+
+        <img src="assets/tat-logo.jpg" alt="TAT Logo" class="tat-logo">
+
+        <h1>Student Management System</h1>
+
+        <p>Welcome to the Student Management System</p>
+    </header>
+
+    <main>
+        
+        <section class="login-container">
+        
+            <h2>Login to Your Account</h2>
+           
+            <p>Enter your credentials to access your account.</p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pin">PIN</label>
+                    <input type="password" id="pin" name="pin" placeholder="Enter your PIN" autocomplete="current-password" inputmode="numeric" required>
+
+                    <button type="button" id="togglePin">Show PIN</button>
+                </div>
+
+                <button type="submit">Login</button>
+
+                <p id="loginMessage" role="status" aria-live="polite"></p>
+           
+            </form>    
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Student Management System. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

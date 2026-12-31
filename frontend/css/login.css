@@ -1,0 +1,208 @@
+/* Light theme (default) */
+:root {
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --header-background: #1e293b;
+    --header-text: #ffffff;
+    --card-background: #f5f5f5;
+    --input-background:#ffffff;
+    --input-text: #333333;
+    --primary-color: #003366;
+    --border-color: #dddddd;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --background-color: #121212;
+    --text-color: #ffffff;
+    --header-background: #1e293b;
+    --header-text: #ffffff;
+    --card-background: #1e1e1e;
+    --primary-color: #4da6ff;
+    --input-background: #2b2b2b;
+    --input-text: #ffffff;
+    --border-color: #444444;
+}
+
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Header styling */
+header {
+    background-color: var(--header-background);
+    color: var(--header-text);
+    text-align: center;
+    padding: 25px;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 16px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    opacity: 0.8;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* TAT logo */
+.tat-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+/* Main content */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 75vh;
+}
+
+/* Login container */
+.login-container {
+    background-color: var(--card-background);
+    color: var(--text-color);
+    width: 420px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Login heading */
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--text-color);
+}
+
+/* Login description */
+.login-container > p {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+input {
+    background-color: var(--input-background);
+    color: var(--input-text);
+    border: 1px solid var(--border-color);
+}
+
+/* Form styling */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+/* Login button */
+form button {
+    background-color: #1e293b;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Button hover effect */
+form button:hover {
+    background-color: #334155;
+}
+
+/* Input focus effect */
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #1e293b;
+}
+
+/* Responsive design */
+@media screen and (max-width: 480px) {
+    header {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        height: auto;
+        padding: 30px 15px;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 25px;
+    }
+}
+
+/* Footer styling */
+footer {
+    background-color: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 14px;
+}
+
