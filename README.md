@@ -2,7 +2,7 @@
 
 A menu-driven console application built in Java for managing student records. It is a learning and portfolio project that uses classes, objects and encapsulation, stores records in an `ArrayList`, and reads user input with `Scanner`. Every prompt validates its input, so bad data is rejected and the program does not crash.
 
-## Features
+## 📋 Features
 
 * **Add Student:** Register a student with a student number, name, surname, course and year of study. Each field is validated before the student is saved (see [Validation Rules](#-validation-rules)).
 * **Display All Students:** View a formatted list of every registered student and the total count.
@@ -11,7 +11,7 @@ A menu-driven console application built in Java for managing student records. It
 * **Delete Student:** Remove a student by student number.
 * **Safe menu input:** Letters, empty input or spaces at any prompt show a message instead of crashing the program.
 
-## Validation Rules
+## ✅ Validation Rules
 
 | Field | Rule |
 |---|---|
@@ -23,25 +23,34 @@ A menu-driven console application built in Java for managing student records. It
 
 Input is trimmed before it is checked, so a value of only spaces counts as empty.
 
-## Technologies Used
+## 🛠️ Technologies Used
 
 * **Language:** Java (JDK 8 or higher)
 * **Core libraries:** `java.util.ArrayList`, `java.util.Scanner`
 * **Techniques:** regular expressions (`String.matches`), `try-catch` exception handling, input-validation loops, helper methods
+* **Frontend (in progress):** HTML and CSS, with JavaScript to be added
 * **Tools:** Git, GitHub, VS Code
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 StudentManagementSystem/
 │
-├── Student.java                  # Model class: student data, getters, setters and display
-├── StudentManagementSystem.java  # Main class: menu, input validation and add/display/search/update/delete
-├── .gitignore                    # Keeps compiled and editor files out of the repository
-└── README.md                     # Project documentation
+├── backend/
+│   ├── Student.java                  # Model class: student data, getters, setters and display
+│   └── StudentManagementSystem.java  # Main class: menu, input validation and add/display/search/update/delete
+├── frontend/
+│   ├── index.html                    # Login page
+│   ├── css/
+│   │   └── login.css                 # Login page styles
+│   └── assets/
+│       └── tat-logo.jpg              # TAT logo
+├── .gitignore                        # Keeps compiled and editor files out of the repository
+├── LICENSE                           # MIT license
+└── README.md                         # Project documentation
 ```
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
@@ -54,17 +63,22 @@ javac -version
 
 ### Installation and Running
 
-1. **Compile:**
+1. **Open a terminal in the `backend` folder:**
+   ```bash
+   cd backend
+   ```
+
+2. **Compile:**
    ```bash
    javac Student.java StudentManagementSystem.java
    ```
 
-2. **Run:**
+3. **Run:**
    ```bash
    java StudentManagementSystem
    ```
 
-## Usage Example
+## 💻 Usage Example
 
 ```text
 ================================
@@ -92,13 +106,21 @@ Total students: 1
 
 Enter a number from `1` to `6` and follow the prompts. The student number above is made up for the example.
 
-## Known Limitations
+## 🌐 Frontend (in progress)
+
+The `frontend` folder holds a responsive login page built with HTML and CSS. It has the TAT logo, email and PIN fields, a Show PIN button and a Dark Mode button.
+
+**Current status:** layout and styling only. JavaScript has not been added yet, so the PIN toggle, form validation and theme toggle do not work, and the page is not connected to the Java backend.
+
+**To view it:** open `frontend/index.html` in a browser, or right-click it in VS Code and choose **Open with Live Server**.
+
+## ⚠️ Known Limitations
 
 * **Data is not saved.** Students are kept in memory, so they disappear when the program closes.
 * **Update uses simpler name rules than Add.** The `Student` setters accept English letters, spaces, hyphens and apostrophes, while Add also accepts accented letters and checks hyphen and apostrophe placement. The plan is to share one rule between them.
 * **The constructor does not validate.** Validation currently happens in the input loops in `StudentManagementSystem`, not in the `Student` constructor.
 
-## Future Improvements
+## 🔮 Future Improvements
 
 **Next steps (current console app)**
 * Use one shared name and surname rule for Add and Update.
@@ -106,6 +128,10 @@ Enter a number from `1` to `6` and follow the prompts. The student number above 
 * Move the repeated input loops into reusable helper methods.
 * Enforce validation inside the `Student` class so a `Student` object can never hold invalid data.
 * Save and load students from a file (CSV or JSON) so data survives between sessions.
+
+**Next steps (frontend)**
+* Add JavaScript to the login page: PIN show/hide, form validation and a Light/Dark theme toggle.
+* Build the dashboard pages for each user role.
 
 **Longer term**
 * Move storage to a relational database (MySQL) with a `UNIQUE` constraint on student numbers.
@@ -115,7 +141,7 @@ Enter a number from `1` to `6` and follow the prompts. The student number above 
 * Add role-based portals for students, lecturers, administrators and super administrators, with account approval for student self-registration.
 * Add unit tests and project documentation (requirements, UML and ER diagrams).
 
-## Author
+## 👤 Author
 
 **Asakundwi Mpete**
 Computer Science Student at Tshwane University of Technology (TUT)
