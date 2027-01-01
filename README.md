@@ -44,7 +44,8 @@ StudentManagementSystem/
 │   ├── css/
 │   │   └── login.css                 # Login page styles
 │   ├── js/
-│   │   └── login.js                  # Login page logic: validation, PIN show/hide and theme toggle
+│   │   ├── login.js                  # Login page logic: validation, email type check and PIN show/hide
+│   │   └── theme.js                  # Shared Light/Dark theme toggle (remembers the choice)
 │   └── assets/
 │       └── tat-logo.jpg              # TAT logo
 ├── .gitignore                        # Keeps compiled and editor files out of the repository
@@ -116,7 +117,10 @@ The `frontend` folder holds a responsive login page built with HTML, CSS and Jav
 * Checks that the email and PIN fields are filled in, that the email is valid and that the PIN is exactly 5 digits.
 * Tells staff and student email addresses apart.
 * Shows or hides the PIN when the button is clicked.
+
+**What `theme.js` does:**
 * Switches between Light and Dark themes and remembers the choice in the browser.
+* It lives in its own file so that the dashboard pages can reuse it.
 
 **Current status:** the login form is a prototype. It only checks the format of what is typed, and it is not connected to the Java backend or a database, so no real login happens yet.
 
