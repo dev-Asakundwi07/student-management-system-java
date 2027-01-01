@@ -28,7 +28,7 @@ Input is trimmed before it is checked, so a value of only spaces counts as empty
 * **Language:** Java (JDK 8 or higher)
 * **Core libraries:** `java.util.ArrayList`, `java.util.Scanner`
 * **Techniques:** regular expressions (`String.matches`), `try-catch` exception handling, input-validation loops, helper methods
-* **Frontend (in progress):** HTML and CSS, with JavaScript to be added
+* **Frontend (in progress):** HTML, CSS and JavaScript
 * **Tools:** Git, GitHub, VS Code
 
 ## 📂 Project Structure
@@ -43,6 +43,8 @@ StudentManagementSystem/
 │   ├── index.html                    # Login page
 │   ├── css/
 │   │   └── login.css                 # Login page styles
+│   ├── js/
+│   │   └── login.js                  # Login page logic: validation, PIN show/hide and theme toggle
 │   └── assets/
 │       └── tat-logo.jpg              # TAT logo
 ├── .gitignore                        # Keeps compiled and editor files out of the repository
@@ -108,9 +110,15 @@ Enter a number from `1` to `6` and follow the prompts. The student number above 
 
 ## 🌐 Frontend (in progress)
 
-The `frontend` folder holds a responsive login page built with HTML and CSS. It has the TAT logo, email and PIN fields, a Show PIN button and a Dark Mode button.
+The `frontend` folder holds a responsive login page built with HTML, CSS and JavaScript. It has the TAT logo, email and PIN fields, a Show PIN button and a Dark Mode button.
 
-**Current status:** layout and styling only. JavaScript has not been added yet, so the PIN toggle, form validation and theme toggle do not work, and the page is not connected to the Java backend.
+**What `login.js` does:**
+* Checks that the email and PIN fields are filled in, that the email is valid and that the PIN is exactly 5 digits.
+* Tells staff and student email addresses apart.
+* Shows or hides the PIN when the button is clicked.
+* Switches between Light and Dark themes and remembers the choice in the browser.
+
+**Current status:** the login form is a prototype. It only checks the format of what is typed, and it is not connected to the Java backend or a database, so no real login happens yet.
 
 **To view it:** open `frontend/index.html` in a browser, or right-click it in VS Code and choose **Open with Live Server**.
 
@@ -130,8 +138,8 @@ The `frontend` folder holds a responsive login page built with HTML and CSS. It 
 * Save and load students from a file (CSV or JSON) so data survives between sessions.
 
 **Next steps (frontend)**
-* Add JavaScript to the login page: PIN show/hide, form validation and a Light/Dark theme toggle.
 * Build the dashboard pages for each user role.
+* Connect the login page to a backend so that real authentication can happen.
 
 **Longer term**
 * Move storage to a relational database (MySQL) with a `UNIQUE` constraint on student numbers.
